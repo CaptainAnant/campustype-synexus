@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusType — Type Smarter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <span class="logo-word">CampusType</span>
+      <span class="logo-badge">Beta</span>
+    </div>
+    <div class="header-stats">
+      <span>Best WPM <span id="best-wpm-display">—</span></span>
+      <span>Sessions <span id="session-count">0</span></span>
+    </div>
+  </header>
+
+  <!-- Mode selector -->
+  <div class="mode-bar" role="group" aria-label="Test duration">
+    <button class="mode-btn active" data-duration="30" onclick="setMode(this)">30s</button>
+    <button class="mode-btn" data-duration="60" onclick="setMode(this)">60s</button>
+    <button class="mode-btn" data-duration="120" onclick="setMode(this)">2 min</button>
+    <button class="mode-btn" data-duration="0" onclick="setMode(this)">Quote</button>
+  </div>
+
+  <!-- Timer + Progress -->
+  <div class="test-meta">
+    <div class="timer-display" id="timer-display" aria-live="polite">30</div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+    <div class="wpm-live">
+      <span>Live WPM</span>
+      <strong id="live-wpm">—</strong>
+    </div>
+  </div>
+
+  <!-- Typing stage -->
+  <div class="typing-stage blur-state" id="typing-stage" onclick="focusInput()">
+    <div class="text-display" id="text-display" aria-label="Text to type" aria-live="polite"></div>
+    <input type="text" id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true">
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn btn-primary" onclick="startTest()" id="start-btn">Start test</button>
+    <button class="btn" onclick="resetTest()" id="reset-btn">↺ Reset</button>
+    <span class="hint">Tab to restart · Esc to quit</span>
+  </div>
+
+</div>
+
+<!-- Results modal -->
+<div class="results-overlay" id="results-overlay" role="dialog" aria-modal="true" aria-label="Test results">
+  <div class="results-card">
+    <div class="results-header">Test complete</div>
+    <div class="results-title" id="results-wpm-title">— wpm</div>
+    <div class="results-grid">
+      <div class="result-box highlight">
+        <div class="result-label">Words per minute</div>
+        <div class="result-value" id="res-wpm">—</div>
+      </div>
+      <div class="result-box">
+        <div class="result-label">Accuracy</div>
+        <div class="result-value" id="res-acc">—<span>%</span></div>
+      </div>
+      <div class="result-box">
+        <div class="result-label">Characters typed</div>
+        <div class="result-value" id="res-chars">—</div>
+      </div>
+      <div class="result-box">
+        <div class="result-label">Errors</div>
+        <div class="result-value" id="res-errors">—</div>
+      </div>
+    </div>
+    <div class="results-message" id="results-message"></div>
+    <div class="results-actions">
+      <button class="btn btn-primary" onclick="closeResults()">↺ Try again</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    
+    <span class="credits-platform"> Project initiated by <a href="https://synexus-core.vercel.app">Synexus Core</a> </span> <br><br>
+    Made with care for campus learners · <a href="#">CampusType</a> — type smarter, every day
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
